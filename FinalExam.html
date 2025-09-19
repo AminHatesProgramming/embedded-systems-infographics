@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>۳۰ سوال کلیدی پایانترم: سیستم‌های بی‌درنگ و RTOS (تم تیره)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #1e272e;
+            --card-bg: #2f3640;
+            --header-bg: #485460;
+            --text-light: #f5f6fa;
+            --green-accent: #32ff7e;
+            --blue-accent: #4bcffa;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.8;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+        }
+        .main-header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; color: var(--green-accent); }
+        .main-header p { margin: 0.5rem 0 0; font-size: 1.2rem; }
+        .credit { margin-top: 1rem; font-size: 1rem; font-style: italic; opacity: 0.7; }
+
+        .qa-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .question-item {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--header-bg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-item p {
+            margin: 0 0 1rem 0;
+            flex-grow: 1;
+        }
+
+        .show-answer-btn {
+            background-color: var(--blue-accent);
+            color: var(--dark-bg);
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+        .show-answer-btn:hover {
+            background-color: var(--green-accent);
+            transform: scale(1.05);
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background-color: #1e3742;
+            border: none;
+            border-right: 5px solid var(--green-accent);
+            border-radius: 8px;
+        }
+        .answer-box .source-ref {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--blue-accent);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed var(--header-bg);
+        }
+        .answer-box p:not(.source-ref) {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>۳۰ سوال کلیدی پایانترم: سیستم‌های بی‌درنگ، RTOS و زمان‌بندی</h1>
+        <p>مجموعه سوالات محتمل برای آمادگی کامل در امتحان</p>
+        <p class="credit">تهیه شده توسط: محمد امین پورمند</p>
+    </header>
+
+    <ul class="qa-container">
+        <li class="question-item">
+            <p>۱. تفاوت اصلی یک سیستم‌عامل بی‌درنگ (RTOS) با یک سیستم‌عامل عمومی (OS) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۴۲]</p><p>OS عمومی برای اشتراک منصفانه منابع و حداکثر کردن توان عملیاتی متوسط طراحی شده، در حالی که RTOS برای <strong>قابلیت پیش‌بینی (Predictability)</strong> و <strong>قطعیت زمانی (Determinism)</strong> بهینه‌سازی شده است.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲. سه نوع اصلی سیستم بی‌درنگ را نام برده و تفاوت کلیدی آن‌ها را در مواجهه با از دست رفتن موعد (Deadline) بیان کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱ و کمکی ۳، صفحات ۲۷ و ۲۸]</p><p>۱. <strong>سخت (Hard):</strong> شکست فاجعه‌بار سیستم. ۲. <strong>تضمینی (Firm):</strong> نتیجه بی‌ارزش می‌شود اما سیستم شکست نمی‌خورد. ۳. <strong>نرم (Soft):</strong> فقط کیفیت عملکرد کاهش می‌یابد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۳. مشکل "وارونگی اولویت" (Priority Inversion) را به طور خلاصه تشریح کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۴۴]</p><p>وضعیتی که یک وظیفه با اولویت بالا، منتظر منبعی می‌ماند که توسط یک وظیفه با اولویت پایین اشغال شده و در این حین، یک وظیفه با اولویت متوسط (که به آن منبع نیاز ندارد) اجرا می‌شود و مانع از اجرای هر دو وظیفه دیگر می‌گردد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۴. پروتکل "وراثت اولویت" (Priority Inheritance) چگونه مشکل وارونگی اولویت را حل می‌کند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۴]</p><p>با <strong>ارتقای موقت اولویت</strong> وظیفه پایین‌تر (که منبع را در اختیار دارد) به سطح اولویت وظیفه بالاتر (که منتظر منبع است)، مانع از اجرای وظایف با اولویت متوسط می‌شود و منبع سریع‌تر آزاد می‌گردد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۵. "اثر کاروان" (Convoy Effect) در کدام الگوریتم زمان‌بندی رخ می‌دهد و به چه معناست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۴۶]</p><p>در الگوریتم <strong>FCFS (First-Come, First-Served)</strong> رخ می‌دهد و به وضعیتی اطلاق می‌شود که وظایف کوتاه مدت مجبور می‌شوند پشت سر یک وظیفه بسیار طولانی مدت منتظر بمانند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۶. چرا الگوریتم SJN (Shortest Job Next) از نظر تئوری بهینه‌ترین الگوریتم از نظر میانگین زمان انتظار است؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۴۷]</p><p>زیرا با اجرای کارهای کوتاه‌تر در ابتدا، کارهای بیشتری را در مدت زمان کمتری به پایان می‌رساند و مجموع زمان انتظار کل سیستم را به حداقل می‌رساند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۷. تفاوت اصلی بین الگوریتم SJN و SRT چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱ و کمکی ۳، صفحه ۴۸]</p><p>هر دو بر اساس کوتاه‌ترین کار عمل می‌کنند، اما SJN <strong>غیرانحصاری (Non-preemptive)</strong> است در حالی که SRT <strong>انحصاری (Preemptive)</strong> است و می‌تواند اجرای یک وظیفه را با ورود یک وظیفه جدید کوتاه‌تر، قطع کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۸. در الگوریتم Round Robin، انتخاب یک Quantum (برش زمانی) بسیار کوچک چه تاثیری بر سیستم دارد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۵۱]</p><p>اگر کوانتوم خیلی کوچک باشد، <strong>سربار تعویض متن (Context Switching Overhead)</strong> بسیار زیاد شده و بخش قابل توجهی از زمان CPU به جای اجرای وظایف، صرف جابجایی بین آن‌ها می‌شود که کارایی را به شدت کاهش می‌دهد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۹. در الگوریتم Rate Monotonic (RM)، اولویت به وظایف بر چه اساسی تخصیص داده می‌شود؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>بر اساس <strong>دوره تناوب (Period)</strong> یا نرخ (Rate) آن‌ها. وظیفه‌ای که دوره تناوب کوتاه‌تری (نرخ بالاتری) دارد، اولویت بالاتری می‌گیرد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۰. مشکل "گرسنگی" (Starvation) در کدام الگوریتم زمان‌بندی رخ می‌دهد و راه حل آن چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۵۰]</p><p>در الگوریتم <strong>مبتنی بر اولویت (Priority-based)</strong>. راه حل آن <strong>"افزایش سن" (Aging)</strong> است که به تدریج اولویت وظایف منتظر را افزایش می‌دهد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۱. تفاوت اصلی بین Mutex و سمافور دودویی (Binary Semaphore) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>مفهوم اصلی Mutex، <strong>"مالکیت"</strong> است. فقط وظیفه‌ای که Mutex را قفل کرده، می‌تواند آن را آزاد کند. در سمافور، این محدودیت مالکیت وجود ندارد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۲. یک مثال از کاربرد سمافور شمارشی (Counting Semaphore) بیاورید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی، صفحه ۲۵]</p><p>مدیریت دسترسی به یک استخر بافر (buffer pool) با تعداد محدودی (مثلاً ۵) بافر. سمافور با مقدار اولیه ۵ مقداردهی می‌شود و هر وظیفه‌ای که نیاز به بافر دارد، شمارنده را یکی کم می‌کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۳. چرا الگوریتم EDF (Earliest Deadline First) یک الگوریتم با اولویت پویا است؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>زیرا اولویت یک وظیفه ثابت نیست و به طور مداوم بر اساس <strong>نزدیکی به موعد مقرر (Deadline)</strong> آن تغییر می‌کند. وظیفه‌ای که در یک لحظه اولویت پایین دارد، با نزدیک شدن به موعدش می‌تواند بالاترین اولویت را کسب کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۴. "قطعیت" (Determinism) در یک RTOS به چه معناست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>به این معناست که زمان پاسخ‌دهی RTOS به یک رویداد یا وقفه، همیشه <strong>مشخص، ثابت و قابل پیش‌بینی</strong> است، حتی در بدترین سناریوها.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۵. تفاوت ارتباط سنکرون (Synchronous) و آسنکرون (Asynchronous) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی]</p><p>در ارتباط <strong>سنکرون</strong>، فرستنده و گیرنده باید هماهنگ باشند و عملیات معمولاً <strong>مسدودکننده (Blocking)</strong> است (مانند تماس تلفنی). در ارتباط <strong>آسنکرون</strong>، نیازی به هماهنگی نیست و عملیات <strong>غیرمسدودکننده (Non-blocking)</strong> است (مانند ارسال ایمیل).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۶. در تست زمان‌بندی‌پذیری Liu & Layland برای الگوریتم RM، حد بالای بهره‌وری با افزایش تعداد وظایف به چه عددی میل می‌کند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۵۱]</p><p>به لگاریتم طبیعی ۲ (ln(2)) که تقریباً برابر <strong>۰.۶۹۳ یا ۶۹.۳٪</strong> است.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۷. وظایف اصلی یک سیستم‌عامل را نام ببرید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۳، صفحه ۴۳]</p><p>مدیریت پردازش، مدیریت حافظه، مدیریت فایل سیستم، و مدیریت دستگاه‌های ورودی/خروجی.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۸. "تعویض متن" (Context Switching) را تعریف کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۴]</p><p>فرآیند ذخیره وضعیت یک وظیفه در حال اجرا (محتوای TCB آن) و بارگذاری وضعیت وظیفه بعدی برای اجرا. این فرآیند توسط زمان‌بند سیستم‌عامل مدیریت می‌شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۹. الگوریتم "صف چندسطحی" (Multilevel Queue) چگونه کار می‌کند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>این الگوریتم صف آماده را به چندین صف مجزا (مثلاً برای وظایف تعاملی و دسته‌ای) تقسیم می‌کند. هر صف الگوریتم زمان‌بندی خاص خود را دارد و زمان‌بندی بین خود صف‌ها نیز بر اساس اولویت یا برش زمانی انجام می‌شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۰. آیا یک سیستم بی‌درنگ لزوماً باید سریع باشد؟ توضیح دهید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۲]</p><p>خیر. مهم‌تر از سرعت، <strong>"قابلیت پیش‌بینی"</strong> است. یک سیستم بی‌درنگ سیستمی است که می‌تواند تضمین کند وظایف را در موعدهای مقرر خود به پایان می‌رساند، حتی اگر این کار به معنی سریع‌ترین اجرای ممکن نباشد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۱. پنج وضعیت اصلی یک فرآیند در مدل ۵ وضعیتی را نام ببرید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۳]</p><p>۱. جدید (New) ۲. آماده (Ready) ۳. در حال اجرا (Running) ۴. منتظر (Waiting/Blocked) ۵. پایان‌یافته (Terminated).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۲. چرا استفاده از وصله PREEMPT_RT برای کرنل لینوکس، آن را به یک سیستم بی‌درنگ نزدیک‌تر می‌کند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳]</p><p>زیرا قابلیت <strong>قبضه کردن (Preemption)</strong> کامل‌تری را برای کرنل فراهم کرده و <strong>زمان پاسخ به وقفه‌ها (Interrupt Latency)</strong> را کاهش می‌دهد، که دو عامل کلیدی در سیستم‌های بی‌درنگ هستند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۳. نقش "بخش بحرانی" (Critical Section) در همگام‌سازی چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی]</p><p>بخش بحرانی، قطعه کدی است که به یک منبع مشترک دسترسی دارد. ابزارهای همگام‌سازی مانند Mutex تضمین می‌کنند که در هر لحظه فقط یک وظیفه می‌تواند در بخش بحرانی خود در حال اجرا باشد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۴. دو مورد از معیارهای تعیین اولویت در الگوریتم مبتنی بر اولویت را نام ببرید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی]</p><p>۱. **موعد مقرر (Deadline):** وظایفی که موعد نزدیک‌تری دارند، اولویت بالاتری می‌گیرند. ۲. **الزامات حافظه یا منابع:** وظایفی که به منابع خاص یا حجم زیادی از حافظه نیاز دارند، ممکن است اولویت متفاوتی بگیرند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۵. مشکل اصلی الگوریتم EDF در شرایط بار کاری زیاد (Overload) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>رفتار آن غیرقابل پیش‌بینی می‌شود و ممکن است منجر به پدیده‌ای به نام <strong>"اثر دومینویی" (cascading misses)</strong> شود که در آن، از دست رفتن یک موعد باعث از دست رفتن موعدهای بعدی به صورت زنجیروار می‌شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۶. در چه نوع محاسباتی از سیستم‌عامل استفاده نمی‌شود؟ یک مثال بزنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p>در محاسبات <strong>Bare-metal</strong> که برنامه مستقیماً روی سخت‌افزار اجرا می‌شود. این رویکرد در میکروکنترلرها برای کاربردهای ساده رایج است. مثال: کنترلر یک قهوه‌ساز.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۷. "بهینگی" (Optimality) در الگوریتم EDF به چه معناست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>به این معناست که اگر یک مجموعه وظایف، راه حل زمان‌بندی داشته باشد (یعنی از نظر تئوری قابل زمان‌بندی باشد)، EDF <strong>قطعاً می‌تواند آن را پیدا کرده</strong> و تمام موعدها را رعایت کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۸. تفاوت یک بافر دوگانه (Double Buffer) و یک صف پیام (Message Queue) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>بافر دوگانه برای جریان مداوم داده بین یک تولیدکننده و یک مصرف‌کننده استفاده می‌شود و همیشه یکی در حال پر شدن و دیگری در حال خوانده شدن است. صف پیام می‌تواند چندین پیام مجزا از هم را از چندین فرستنده به چندین گیرنده به صورت صف نگهداری کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۹. اگر در تخمین زمان اجرای بعدی با فرمول میانگین نمایی، ضریب α برابر صفر باشد، چه اتفاقی می‌افتد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۷]</p><p>اگر α=۰ باشد، فرمول به τₙ₊₁ = τₙ تبدیل می‌شود. این یعنی تخمین جدید همان تخمین قبلی خواهد بود و سیستم هیچ‌گاه از تاریخچه اخیر خود برای به‌روزرسانی تخمین استفاده نمی‌کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۳۰. چرا یک RTOS باید حداقل سربار (Minimal Overhead) داشته باشد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۴۴]</p><p>زیرا هر زمانی که صرف اجرای کدهای خود سیستم‌عامل (مانند تعویض متن) شود، زمانی است که نمی‌تواند به اجرای وظایف کاربر اختصاص یابد. سربار بالا، زمان پاسخ‌دهی را افزایش داده و قابلیت پیش‌بینی سیستم را کاهش می‌دهد.</p></div>
+        </li>
+    </ul>
+
+    <script>
+        function toggleAnswer(button) {
+            const answerBox = button.nextElementSibling;
+            if (answerBox && answerBox.classList.contains('answer-box')) {
+                if (answerBox.style.display === 'block') {
+                    answerBox.style.display = 'none';
+                    button.textContent = 'نمایش پاسخ';
+                } else {
+                    answerBox.style.display = 'block';
+                    button.textContent = 'پنهان کردن پاسخ';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

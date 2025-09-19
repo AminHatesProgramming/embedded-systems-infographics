@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>۳۰ سوال کلیدی میانترم: سیستم‌های نهفته (با ارجاع صحیح)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #4a0072;
+            --medium-purple: #6a1b9a;
+            --pink-accent: #d81b60;
+            --white-bg: #ffffff;
+            --light-gray-bg: #fdfaff;
+            --text-dark: #333333;
+            --border-color: #e8e8e8;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--light-gray-bg);
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--deep-purple);
+        }
+        .main-header h1 { margin: 0; font-size: 2.5rem; font-weight: 700; }
+        .main-header p { margin: 0.5rem 0 0; font-size: 1.2rem; }
+        .credit { margin-top: 1rem; font-size: 1rem; font-style: italic; opacity: 0.7; }
+
+        .qa-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .question-item {
+            background-color: var(--white-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-item p {
+            margin: 0 0 1rem 0;
+            flex-grow: 1;
+        }
+
+        .show-answer-btn {
+            background-color: var(--medium-purple);
+            color: var(--white-bg);
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+        .show-answer-btn:hover {
+            background-color: var(--deep-purple);
+            transform: scale(1.05);
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background-color: #f9f5ff;
+            border: none;
+            border-right: 5px solid var(--pink-accent);
+            border-radius: 8px;
+        }
+        .answer-box .source-ref {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--medium-purple);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #e1bee7;
+        }
+        .answer-box p:not(.source-ref) {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>۳۰ سوال کلیدی میانترم: سیستم‌های نهفته و معماری سخت‌افزار</h1>
+        <p>مجموعه سوالات محتمل برای آمادگی کامل در امتحان</p>
+        <p class="credit">تهیه شده توسط: محمد امین پورمند</p>
+    </header>
+
+    <ul class="qa-container">
+        <li class="question-item">
+            <p>۱. سیستم نهفته (Embedded System) را تعریف کرده و سه ویژگی اصلی آن را بیان کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی و کمکی ۱]</p><p>سیستم الکترونیکی تخصصی درون یک دستگاه بزرگتر برای انجام وظایف مشخص. ویژگی‌ها: <strong>هدفمند (Task-Specific)</strong>، <strong>منابع محدود (Resource-Constrained)</strong>، و <strong>قابلیت اطمینان بالا (High Reliability)</strong>.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲. تفاوت اصلی بین سیستم نهفته و کامپیوترهای عمومی چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: جزوه اصلی]</p><p>سیستم نهفته برای یک کاربرد خاص (مانند کنترل ABS خودرو) بهینه‌سازی شده، در حالی که کامپیوتر عمومی (PC) برای اجرای طیف گسترده‌ای از برنامه‌های کاربردی طراحی شده است.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۳. مفهوم Co-design (هم‌طراحی) سخت‌افزار و نرم‌افزار را توضیح دهید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>رویکردی که در آن سخت‌افزار و نرم‌افزار به صورت <strong>موازی و همزمان</strong> توسعه می‌یابند تا با تخصیص بهینه وظایف به هر بخش، بهترین عملکرد و کارایی کلی حاصل شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۴. تفاوت اصلی بین یک میکروکنترلر (MCU) و یک میکروپروسسور (MPU) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>میکروکنترلر (MCU)</strong> یک کامپیوتر کامل روی یک تراشه است (شامل CPU, RAM, ROM, I/O). در حالی که <strong>میکروپروسسور (MPU)</strong> فقط شامل CPU است و به اجزای خارجی (حافظه، I/O) نیاز دارد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۵. در چه سناریویی استفاده از FPGA بر ASIC ارجحیت دارد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>در <strong>نمونه‌سازی محصول (Prototyping)</strong>، تولید با <strong>حجم کم</strong>، و کاربردهایی که نیاز به <strong>به‌روزرسانی سخت‌افزار</strong> پس از تولید دارند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۶. دو زبان توصیف سخت‌افزار (HDL) اصلی که برای برنامه‌نویسی FPGA استفاده می‌شوند کدامند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>VHDL</strong> و <strong>Verilog</strong>.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۷. پلتفرم Zynq چه مزیت معماری مهمی را ارائه می‌دهد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>این پلتفرم یک <strong>سیستم روی تراشه (SoC)</strong> است که یک پردازنده قدرتمند (هسته سخت ARM) را با منطق قابل برنامه‌ریزی (FPGA) روی یک چیپ واحد ترکیب می‌کند و امکان هم‌طراحی بهینه سخت‌افزار و نرم‌افزار را فراهم می‌آورد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۸. تفاوت بین موازی‌سازی سطح دستورالعمل (ILP) و موازی‌سازی سطح داده (DLP) را توضیح دهید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>ILP</strong> به اجرای همزمان چندین دستورالعمل از یک جریان برنامه واحد می‌پردازد (مانند Pipelining). <strong>DLP</strong> به اجرای یک عملیات مشابه بر روی چندین قطعه داده مختلف به صورت موازی می‌پردازد (مانند SIMD).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۹. تکنیک Pipelining نمونه‌ای از کدام نوع موازی‌سازی است؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>موازی‌سازی در سطح دستورالعمل (<strong>ILP - Instruction-Level Parallelism</strong>).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۰. خانواده میکروکنترلرهای AVR به دلیل استفاده در کدام پلتفرم توسعه محبوب شدند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>پلتفرم توسعه متن‌باز <strong>Arduino</strong>.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۱. چرا حافظه Scratchpad (SPM) در سیستم‌های بی‌درنگ سخت به کش (Cache) ترجیح داده می‌شود؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>زیرا SPM زمان دسترسی <strong>ثابت و قابل پیش‌بینی</strong> دارد، برخلاف کش که به دلیل پدیده‌های Hit و Miss زمان دسترسی آن متغیر و غیرقابل پیش‌بینی است و تحلیل زمان اجرای بدترین حالت (WCET) را دشوار می‌کند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۲. دو ویژگی از قابلیت اتکا (Dependability) را نام برده و تعریف کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>ایمنی (Safety):</strong> تضمین عدم ایجاد خطر جانی یا مالی توسط سیستم، حتی در صورت بروز خطا. <strong>قابلیت اطمینان (Reliability):</strong> قابلیت سیستم برای انجام وظایف مورد انتظار به صورت درست و بدون خطا.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۳. منظور از سیستم‌های همگون (Homogeneous) و ناهمگون (Heterogeneous) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>همگون:</strong> سیستمی که تمام اجزای پردازشی آن از یک نوع هستند (مثلاً چندین هسته CPU یکسان). <strong>ناهمگون:</strong> سیستمی که از ترکیب پردازنده‌های مختلف تشکیل شده است (مثلاً CPU + GPU + FPGA).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۴. سه مرحله اصلی در چرخه طراحی یک سیستم بی‌درنگ کدامند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>۱. مشخصات (Specification) ۲. پیاده‌سازی (Implementation) ۳. تأیید (Verification).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۵. نقش سنسورها و اکچویتورها در یک سیستم نهفته چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>سنسورها</strong> اطلاعات را از دنیای فیزیکی دریافت کرده و به سیگنال الکتریکی تبدیل می‌کنند (ورودی). <strong>اکچویتورها</strong> بر اساس دستورات سیستم، عملیات فیزیکی را در محیط انجام می‌دهند (خروجی).</p></div>
+        </li>
+         <li class="question-item">
+            <p>۱۶. چرا در تولید انبوه یک محصول، استفاده از ASIC بر FPGA ارجحیت دارد؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>زیرا هزینه تمام شده برای هر واحد ASIC در حجم تولید بالا <strong>بسیار کمتر</strong> از FPGA است و همچنین <strong>عملکرد بهینه‌تر</strong> و <strong>مصرف توان کمتری</strong> دارد.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۷. چالش اصلی در محاسبه WCET (زمان اجرای بدترین حالت) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>عناصری مانند حافظه کش (Cache) و پایپ‌لاین‌ها (Pipelines) به دلیل رفتار غیرقطعی خود (Hit/Miss در کش یا Stall در پایپ‌لاین) باعث عدم قطعیت در زمان اجرا و دشواری در محاسبه دقیق WCET می‌شوند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۸. تفاوت Fine-grained و Coarse-grained در معماری‌های قابل بازپیکربندی چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>Fine-grained (ریزدانه):</strong> واحدهای منطقی بسیار کوچک و انعطاف‌پذیر هستند (مانند LUTها در FPGA). <strong>Coarse-grained (درشت‌دانه):</strong> واحدهای پردازشی بزرگتر و پیچیده‌تر هستند (مانند ALUها در یک CGRA).</p></div>
+        </li>
+        <li class="question-item">
+            <p>۱۹. نقش یک Toolchain در توسعه سیستم‌های نهفته چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>مجموعه‌ای از ابزارهای برنامه‌نویسی (مانند کامپایلر، لینکر و دیباگر) است که برای تبدیل کد منبع نوشته شده توسط برنامه‌نویس به کد قابل اجرا بر روی سخت‌افزار هدف استفاده می‌شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۰. سیستم سایبر-فیزیکی (Cyber-Physical System - CPS) را تعریف کنید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>سیستمی که اجزای محاسباتی (سایبری) و فرآیندهای فیزیکی را به صورت یکپارچه با هم ترکیب می‌کند. این سیستم‌ها از طریق سنسورها با دنیای فیزیکی در ارتباط هستند و از طریق اکچویتورها بر آن تأثیر می‌گذارند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۱. دو مورد از چالش‌های اصلی در طراحی سیستم‌های بی‌درنگ را نام ببرید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>۱. **همزمانی (Concurrency):** مدیریت چندین فعالیت موازی. ۲. **رفتار واکنشی (Reactive Behavior):** نیاز به پاسخ سریع و به موقع به رویدادهای محیطی.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۲. چرا امنیت (Security) یکی از ویژگی‌های مهم قابلیت اتکا محسوب می‌شود؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>زیرا با اتصال سیستم‌های نهفته به شبکه (مانند IoT)، آن‌ها در معرض حملات سایبری قرار می‌گیرند که می‌تواند منجر به سرقت اطلاعات یا کنترل مخرب دستگاه و ایجاد خطر شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۳. تفاوت پردازنده‌های مبتنی بر CPU و بدون CPU (CPU-less) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>سیستم‌های **مبتنی بر CPU** منطق خود را از طریق اجرای نرم‌افزار پیاده‌سازی می‌کنند. سیستم‌های **بدون CPU** منطق خود را مستقیماً در سخت‌افزار (مانند FPGA) و بدون اجرای کد نرم‌افزاری پیاده‌سازی می‌کنند که منجر به قطعیت زمانی بالاتری می‌شود.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۴. منظور از توسعه متقابل (Cross-Development) در سیستم‌های نهفته چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p>فرآیندی که در آن، نرم‌افزار بر روی یک کامپیوتر قدرتمند (Host) توسعه داده و کامپایل می‌شود، اما کد نهایی برای اجرا بر روی یک سخت‌افزار متفاوت و با منابع محدودتر (Target) در نظر گرفته شده است.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۵. دو مورد از ابزارهای نرم‌افزاری (IDE) معروف برای توسعه سیستم‌های نهفته را نام ببرید.</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۱]</p><p><strong>Vivado/Vitis</strong> (برای پلتفرم‌های Xilinx) و <strong>Eclipse IDE</strong> (یک IDE عمومی و پرکاربرد برای توسعه C/C++).</p></div>
+        </li>
+         <li class="question-item">
+            <p>۲۶. تفاوت اصلی بین System on Chip (SoC) و System on Board (SOB) چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۲۰]</p><p>در <strong>SoC</strong> تمام اجزا روی یک تراشه واحد مجتمع شده‌اند. در <strong>SOB</strong>، اجزای مختلف به صورت چیپ‌های مجزا روی یک برد مدار چاپی (PCB) مونتاژ شده‌اند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۷. تکنیک "آدرس‌دهی پیمانه‌ای" (Modulo Addressing) در DSPها برای پیاده‌سازی کارآمد چه ساختار داده‌ای مفید است؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۱۳]</p><p><strong>بافرهای دایره‌ای (Circular Buffers)</strong>، زیرا به طور خودکار آدرس را پس از رسیدن به انتهای بافر به ابتدای آن برمی‌گرداند.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۸. خانواده Virtex از شرکت Xilinx برای چه نوع کاربردهایی طراحی شده است؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۱۹]</p><p>برای پیچیده‌ترین و پرتقاضاترین کاربردها با <strong>بالاترین عملکرد و ظرفیت</strong>، مانند دیتاسنترها، زیرساخت‌های شبکه و شتاب‌دهنده‌های محاسباتی.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۲۹. دستورالعمل‌های چندرسانه‌ای (Multimedia Instructions) چگونه باعث افزایش سرعت می‌شوند؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳، صفحه ۱۱]</p><p>با اجرای یک دستورالعمل واحد بر روی چندین قطعه داده به طور همزمان (مثلاً اعمال یک فیلتر روی تمام پیکسل‌های یک بخش از تصویر)، که نوعی از موازی‌سازی سطح داده (DLP) است.</p></div>
+        </li>
+        <li class="question-item">
+            <p>۳۰. تفاوت بسته‌بندی IC از نوع DIP و SMD چیست؟</p>
+            <button class="show-answer-btn" onclick="toggleAnswer(this)">نمایش پاسخ</button>
+            <div class="answer-box"><p class="source-ref">[منبع: کمکی ۳]</p><p><strong>DIP (Dual In-line Package)</strong> یک نوع بسته‌بندی قدیمی‌تر و بزرگتر با پایه‌هایی است که از سوراخ‌های برد عبور می‌کنند (Through-Hole). <strong>SMD (Surface Mount Device)</strong> قطعات مدرن‌تری هستند که مستقیماً روی سطح برد لحیم می‌شوند و کوچکتر هستند.</p></div>
+        </li>
+    </ul>
+
+    <script>
+        function toggleAnswer(button) {
+            const answerBox = button.nextElementSibling;
+            if (answerBox && answerBox.classList.contains('answer-box')) {
+                if (answerBox.style.display === 'block') {
+                    answerBox.style.display = 'none';
+                    button.textContent = 'نمایش پاسخ';
+                } else {
+                    answerBox.style.display = 'block';
+                    button.textContent = 'پنهان کردن پاسخ';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
